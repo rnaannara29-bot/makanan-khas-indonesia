@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Trending Kuliner Indonesia — Daftar & Info (Dengan Thumbnail)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent1:#ff6b6b;
+      --accent2:#ffd166;
+      --muted:#9aa4b2;
+      --glass: rgba(255,255,255,0.03);
+      --table-head: rgba(255,255,255,0.06);
+    }
+    *{box-sizing:border-box;font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,#071021 0%, #0a1020 60%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:36px;
+    }
+    .container{
+      max-width:1100px;
+      margin:0 auto;
+    }
+    header{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      margin-bottom:22px;
+    }
+    .logo{
+      width:72px;
+      height:72px;
+      border-radius:14px;
+      background: linear-gradient(135deg,var(--accent1),var(--accent2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      font-size:20px;
+      color:#071021;
+      box-shadow: 0 6px 24px rgba(2,6,23,0.6);
+    }
+    h1{
+      margin:0;
+      font-size:20px;
+      letter-spacing:-0.2px;
+    }
+    p.lead{
+      margin:6px 0 0 0;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;
+      padding:18px;
+      margin-top:18px;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.55);
+    }
+
+    .controls{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-bottom:14px;
+    }
+    .search{
+      flex:1;
+      min-width:220px;
+      display:flex;
+      gap:8px;
+      align-items:center;
+      background:var(--glass);
+      border-radius:10px;
+      padding:8px 10px;
+    }
+    .search input{
+      background:transparent;
+      border:0;
+      outline:none;
+      color:inherit;
+      width:100%;
+      font-size:14px;
+    }
+    .btn{
+      background:linear-gradient(90deg,var(--accent1),#ff8a66);
+      border:0;
+      color:#071021;
+      padding:8px 12px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:600;
+      box-shadow:0 6px 18px rgba(255,107,107,0.12);
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:6px;
+      font-size:14px;
+    }
+    thead th{
+      text-align:left;
+      padding:12px 12px;
+      background:var(--table-head);
+      color:#eaf3ff;
+      font-weight:600;
+      font-size:13px;
+      border-bottom:1px solid rgba(255,255,255,0.04);
+    }
+    tbody td{
+      padding:12px;
+      border-bottom:1px dashed rgba(255,255,255,0.03);
+      vertical-align:top;
+      color:#dbe9ff;
+    }
+    tr:hover td{ background: rgba(255,255,255,0.01); }
+
+    .thumb {
+      width:120px;
+      height:84px;
+      object-fit:cover;
+      border-radius:8px;
+      display:block;
+      box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+
+    .pill{
+      display:inline-block;
+      padding:6px 8px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.03);
+      color:var(--muted);
+      font-size:12px;
+    }
+
+    .small{
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    footer{
+      margin-top:16px;
+      color:var(--muted);
+      font-size:13px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    /* responsive */
+    @media (max-width:1100px){
+      .thumb { width:100px; height:70px; }
+    }
+    @media (max-width:900px){
+      thead th:nth-child(5), tbody td:nth-child(5),
+      thead th:nth-child(6), tbody td:nth-child(6) { display:none; }
+    }
+    @media (max-width:640px){
+      header{gap:12px;}
+      .logo{width:56px;height:56px;font-size:18px;border-radius:12px;}
+      h1{font-size:16px;}
+      .thumb { width:84px; height:56px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">KULIN</div>
+      <div>
+        <h1>Trending Kuliner Indonesia</h1>
+        <p class="lead">Daftar makanan khas Indonesia yang sedang tren — kini dengan thumbnail untuk tampilan lebih menarik.</p>
+      </div>
+    </header>
+
+    <div class="card">
+      <div class="controls">
+        <div class="search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="opacity:0.9"><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <input type="search" id="filter" placeholder="Cari makanan, asal, atau rasa (contoh: seblak, Jawa Barat, pedas)..." />
+        </div>
+        <button class="btn" id="printBtn" title="Cetak / Simpan sebagai PDF">Cetak / Simpan</button>
+      </div>
+
+      <div style="overflow:auto">
+        <table id="foodTable" role="table">
+          <thead>
+            <tr>
+              <th style="width:36px">No.</th>
+              <th style="width:140px">Thumbnail</th>
+              <th>Makanan</th>
+              <th>Asal</th>
+              <th style="width:180px">Rasa & Penyajian</th>
+              <th style="width:120px">Perkiraan Harga</th>
+              <th style="width:220px">Kenapa Trending</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td><img class="thumb" src="https://source.unsplash.com/320x240/?seblak,indonesia" alt="Seblak thumbnail"></td>
+              <td><strong>Seblak</strong><div class="small">(kerupuk basah pedas)</div></td>
+              <td>Jawa Barat</td>
+              <td>Pedas, gurih — kerupuk direbus/dimasak bersama sayur, telur, dan topping (sosis, bakso).</td>
+              <td class="small">Rp15.000 - Rp35.000</td>
+              <td>Sensasi pedas-akuatik & fleksibilitas topping; banyak variasi kreatif di street-food dan warung online.</td>
+            </tr>
+
+            <tr>
+              <td>2</td>
+              <td><img class="thumb" src="https://source.unsplash.com/320x240/?cilok,streetfood" alt="Cilok thumbnail"></td>
+              <td><strong>Cilok</strong><div class="small">(aci dicolok)</div></td>
+              <td>Jawa Barat</td>
+              <td>Kenyal, gurih — bakso dari tepung tapioka, biasanya disajikan dengan saus kacang, sambal, atau bumbu kecap.</td>
+              <td class="small">Rp7.000 - Rp20.000</td>
+              <td>Camilan murah meriah; mudah dimodifikasi (bakso isi, goreng, sambal unik) dan viral di media sosial.</td>
+            </tr>
+
+            <tr>
+              <td>3</td>
+              <td><img class="thumb" src="https://source.unsplash.com/320x240/?cireng,indonesia" alt="Cireng thumbnail"></td>
+              <td><strong>Cireng</strong><div class="small">(aci digoreng)</div></td>
+              <td>Jawa Barat</td>
+              <td>Renyah luar — kenyal dalam; lengkap dengan saus pedas, keju, atau abon.</td>
+              <td class="small">Rp8.000 - Rp25.000</td>
+              <td>Adaptasi modern (varian keju, isi daging) membuatnya populer sebagai jajanan kekinian.</td>
+            </tr>
+
+            <tr>
+              <td>4</td>
+              <td><img class="thumb" src="https://source.unsplash.com/320x240/?martabak,terangbulan" alt="Martabak Manis thumbnail"></td>
+              <td><strong>Martabak Manis</strong><div class="small">(terang bulan)</div></td>
+              <td>Populer di banyak kota (asal populer: Jawa)</td>
+              <td>Manis, tekstur lembut — diisi cokelat, keju, kacang, atau kombinasi premium.</td>
+              <td class="small">Rp20.000 - Rp70.000</td>
+              <td>Inovasi topping premium & penjualan online/diantar membuat martabak tetap jadi favorit.</td>
+            </tr>
+
+            <tr>
+              <td>5</td>
+              <td><img class="thumb" src="https://source.unsplash.com/320x240/?ayam-geprek,ayam" alt="Ayam Geprek thumbnail"></td>
+              <td><strong>Ayam Geprek</strong></td>
+              <td>Indonesia (variasi nasional)</td>
+              <td>Ayam goreng tepung yang di-geprek lalu disiram sambal pedas — pedas, gurih.</td>
+              <td class="small">Rp15.000 - Rp35.000</td>
+              <td>Konsep sederhana & pedas yang kuat; franchise dan kreator makanan terus menghadirkan varian baru.</td>
+            </tr>
+
+            <tr>
+              <td>6</td>
+              <td><img class="thumb" src="https://source.unsplash.com/320x240/?bakso-bakar,meatball" alt="Bakso Bakar thumbnail"></td>
+              <td><strong>Bakso Bakar</strong></td>
+              <td>Varian dari bakso tradisional (berkembang di kota besar)</td>
+              <td>Ada sensasi panggang + saus manis pedas; variasi tusuk dan ukuran mini populer untuk jajanan jalanan.</td>
+              <td class="small">Rp10.000 - Rp30.000</td>
+              <td>Gaya panggang menambah tekstur & visual yang 'Instagrammable' sehingga mudah viral.</td>
+            </tr>
+
+            <tr>
+              <td>7</td>
+              <td><img class="thumb" src="https://source.unsplash.com/320x240/?pisang-goreng,banana-fritter" alt="Pisang Goreng thumbnail"></td>
+              <td><strong>Pisang Goreng</strong><div class="small">(varian: Molen / Pisang Coklat)</div></td>
+              <td>Gurih-manis — pisang dibalut adonan, kadang diisi cokelat, keju, atau meses.</td>
+              <td class="small">Rp8.000 - Rp30.000</td>
+              <td>Camilan nostalgia yang terus di-revamp dengan topping modern dan penampilan yang menarik.</td>
+            </tr>
+
+            <tr>
+              <td>8</td>
+              <td><img class="thumb" src="https://source.unsplash.com/320x240/?takoyaki,streetfood" alt="Takoyaki thumbnail"></td>
+              <td><strong>Takoyaki & Fusion Street Food</strong><div class="small">— versi lokal/kreasi</div></td>
+              <td>Diadopsi & diadaptasi di banyak kota</td>
+              <td>Sajian bola-bola gurih dengan isi/saus lokal; banyak inovasi topping dan isian.</td>
+              <td class="small">Rp15.000 - Rp45.000</td>
+              <td>Trend fusion food & street food pop-up memberikan ruang eksperimen rasa dan visual.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <footer>
+        <div class="small">Tip: gunakan kotak pencarian untuk menyaring makanan berdasarkan kata kunci.</div>
+        <div class="small">Simpan halaman ini sebagai <em>.html</em> lalu buka di browser untuk tampilan penuh.</div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // Filter table
+    const input = document.getElementById('filter');
+    const table = document.getElementById('foodTable').getElementsByTagName('tbody')[0];
+    input.addEventListener('input', function(){
+      const q = this.value.trim().toLowerCase();
+      for (let r of table.rows) {
+        const rowText = r.innerText.toLowerCase();
+        r.style.display = rowText.includes(q) ? '' : 'none';
+      }
+    });
+
+    // Print button
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+    // Clicking row copies makanan name
+    for (let r of table.rows) {
+      r.style.cursor = 'pointer';
+      r.addEventListener('click', () => {
+        const name = r.cells[2].innerText.split('\\n')[0];
+        navigator.clipboard?.writeText(name).then(()=> {
+          const old = r.style.background;
+          r.style.background = 'linear-gradient(90deg, rgba(255,214,102,0.14), rgba(255,107,107,0.06))';
+          setTimeout(()=> r.style.background = old, 600);
+        }).catch(()=>{/* no-op */});
+      });
+    }
+  </script>
+</body>
+</html>
